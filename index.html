@@ -46,7 +46,7 @@ h1 span{color:var(--acid);text-shadow:0 0 18px rgba(164,255,60,.45)}
 .lcd{min-width:0;padding:6px 10px;white-space:nowrap;border-radius:10px;background:linear-gradient(#0e1a0b,#0a1408);box-shadow:inset 0 2px 6px #000,0 0 0 1px #2c3a2a;font:22px/1 VT323,monospace;color:#b6ff6a;text-shadow:0 0 6px rgba(160,255,80,.7);text-align:right}
 .lcd small{display:block;font-size:15px;opacity:.75}
 .rack{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;background:#040605;border-radius:18px;box-shadow:inset 0 8px 18px #000,0 0 0 1px #2c3630}
-.colb{appearance:none;border:0;padding:0;position:relative;aspect-ratio:1/6;cursor:default;border-radius:12px;background:repeating-linear-gradient(#090c0a 0 calc(100%/6 - 2px),#141916 0 calc(100%/6));color:inherit}
+.colb{appearance:none;border:0;padding:0;position:relative;overflow:hidden;aspect-ratio:1/6;cursor:default;border-radius:12px;background:repeating-linear-gradient(#090c0a 0 calc(100%/6 - 2px),#141916 0 calc(100%/6));color:inherit}
 .slot{position:absolute;left:0;right:0;bottom:0;height:calc(100%/6);padding:4%;transform:translateY(calc(var(--i,0)*-100%));transition:transform .62s cubic-bezier(.3,1.45,.55,1) var(--d,0s)}
 .rack.intro .slot{transform:translateY(-760%);transition:none}
 .slot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px rgba(0,0,0,.7));transition:transform .2s}
@@ -56,6 +56,7 @@ h1 span{color:var(--acid);text-shadow:0 0 18px rgba(164,255,60,.45)}
 .slot.hot::after{content:"";position:absolute;inset:4%;border-radius:50%;box-shadow:0 0 0 2px var(--acid),0 0 18px 2px rgba(164,255,60,.5);animation:halo 1.3s ease-in-out infinite}
 @keyframes halo{50%{box-shadow:0 0 0 2px rgba(164,255,60,.25),0 0 4px rgba(164,255,60,.1)}}
 .colb.now{cursor:pointer}
+.colb.open{overflow:visible}
 .colb.now:hover .slot.hot svg{transform:scale(1.06) rotate(-6deg)}
 .colb.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -152,6 +153,52 @@ h2 small{font:600 14px Inter,sans-serif;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font:600 15px Inter,sans-serif;opacity:0;transition:.25s;pointer-events:none;z-index:30;width:max-content;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+
+.lock{position:fixed;inset:0;height:100vh;height:100dvh;z-index:40;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));overflow:hidden;
+  background:rgba(5,7,6,.55);-webkit-backdrop-filter:blur(18px) saturate(.7);backdrop-filter:blur(18px) saturate(.7);transition:background 1.2s ease .9s,-webkit-backdrop-filter 1.2s ease .9s,backdrop-filter 1.2s ease .9s,opacity .6s ease 1.9s}
+.lock[hidden]{display:none}
+.lock.cut{background:rgba(5,7,6,0);-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);opacity:0;pointer-events:none}
+.tape{position:absolute;z-index:3;left:50%;top:50%;width:170vmax;height:clamp(46px,7vw,60px);margin:calc(clamp(46px,7vw,60px)/-2) 0 0 -85vmax;display:flex;pointer-events:none}
+.tape.t1{top:15%;transform:rotate(-11deg)}.tape.t2{top:86%;transform:rotate(9deg)}
+.tape .h{flex:1;overflow:hidden;white-space:nowrap;display:flex;align-items:center;background:#ffd400;border-block:5px solid #111;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform 1s cubic-bezier(.5,0,.75,.5) .35s,opacity .4s ease 1.05s}
+.tape .h i{font:400 clamp(17px,4.4vw,24px)/1 Anton,Impact,sans-serif;font-style:normal;color:#111;letter-spacing:.02em}
+.tape .l{justify-content:flex-end}.tape .r{justify-content:flex-start}
+.tape .h::after{content:"";position:absolute}
+.lock.cut .t1 .l{transform:translate(-18vw,60vh) rotate(-28deg);opacity:0}
+.lock.cut .t1 .r{transform:translate(22vw,70vh) rotate(34deg);opacity:0}
+.lock.cut .t2 .l{transform:translate(-26vw,72vh) rotate(-36deg);opacity:0}
+.lock.cut .t2 .r{transform:translate(16vw,58vh) rotate(26deg);opacity:0}
+.lbox{position:relative;z-index:2;width:min(360px,100%);padding:26px 22px 20px;border-radius:24px;text-align:center;background:linear-gradient(160deg,#c8202f,#8f1420);border:3px solid #f2c94c;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 6px rgba(255,255,255,.06);transition:transform .6s cubic-bezier(.5,-.4,.7,.5) .2s,opacity .4s ease .5s}
+.lbox::before,.lbox::after{content:"";position:absolute;background:#f2c94c;opacity:.9;z-index:-1}
+.lbox::before{left:50%;top:-3px;bottom:-3px;width:16px;margin-left:-8px}
+.lbox::after{top:50%;left:-3px;right:-3px;height:16px;margin-top:-8px}
+.lock.cut .lbox{transform:scale(.6) translateY(30px);opacity:0}
+.lin{position:relative;padding:14px 12px;border-radius:16px;background:rgba(10,4,6,.72)}
+.lk{margin:0;color:#f2c94c;font:800 13px Inter,sans-serif}
+.lh{font:400 clamp(30px,9vw,40px)/1.05 Anton,Impact,sans-serif;margin:6px 0 4px;color:#fff}
+.ls{margin:0 0 14px;color:#e9d9dc;font-size:14px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.cd div{padding:8px 0 6px;border-radius:10px;background:#0a1408;box-shadow:inset 0 2px 6px #000;font:30px/1 VT323,monospace;color:#b6ff6a;text-shadow:0 0 6px rgba(160,255,80,.7)}
+.cd small{display:block;font:600 10px Inter,sans-serif;color:#9aa69d;margin-top:4px;text-shadow:none}
+.cut{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:16px;border:0;font:800 17px Inter,sans-serif;cursor:pointer;background:#f2c94c;color:#1a0b0d}
+.cut svg{width:26px;height:26px}
+.cut:disabled{background:#3a2a2d;color:#b9a7ab;cursor:not-allowed}
+.cut:not(:disabled){animation:ready 1.2s ease-in-out infinite;box-shadow:0 0 0 0 rgba(242,201,76,.6)}
+@keyframes ready{50%{box-shadow:0 0 0 10px rgba(242,201,76,0);transform:scale(1.03)}}
+.lad{margin-top:12px;background:none;border:0;color:#e9d9dc;font:600 13px Inter,sans-serif;text-decoration:underline;cursor:pointer;min-height:36px}
+.lform{display:flex;gap:8px;margin-top:8px}
+.lform input{flex:1;min-height:44px;border-radius:10px;border:1px solid #5a3a40;background:#120709;color:#fff;font:16px Inter,sans-serif;padding:0 12px}
+.lform button{min-height:44px;border-radius:10px;border:0;padding:0 14px;background:#f2c94c;color:#1a0b0d;font:800 15px Inter,sans-serif}
+.lerr{color:#ffb3bd;font-size:13px;margin:8px 0 0}
+.snips{position:absolute;left:50%;top:15%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:3;opacity:0;pointer-events:none}
+.lock.snip .snips{animation:snipin .5s ease-out forwards}
+@keyframes snipin{0%{opacity:0;transform:translate(120px,140px) rotate(40deg) scale(.6)}100%{opacity:1;transform:none}}
+.snips .b1,.snips .b2{transform-origin:60px 60px}
+.lock.snip .snips .b1{animation:bl1 .22s ease-in-out .5s 2 alternate}
+.lock.snip .snips .b2{animation:bl2 .22s ease-in-out .5s 2 alternate}
+.lock.cut .snips{opacity:0;transition:opacity .3s}
+@keyframes bl1{to{transform:rotate(-16deg)}}@keyframes bl2{to{transform:rotate(16deg)}}
+.wrap.pre .machine,.wrap.pre h1{opacity:.96}
 @media(max-width:380px){.machine{padding:12px 10px 0}.rack{gap:6px;padding:8px}.leds{gap:6px}.led{font-size:10px}.lcd{font-size:19px}.lcd small{font-size:13px}.neon{padding:8px 10px;gap:8px}.tray{margin:12px -10px 0}}
 @media(max-height:700px){#spin{height:min(42vh,42dvh,420px)}.sheet.rev #spin{height:min(18vh,18dvh,160px)}.card{padding-top:18px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
@@ -240,6 +287,27 @@ button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
     <div class="acts">
       <div class="notice"><b>Nezapomeň na proof!</b> Fotku nebo video pošli do WhatsApp skupiny Ambrožíci.</div>
       <button class="btn" id="donebtn" type="button">Označit jako splněno</button>
+    </div>
+  </div>
+</div>
+<div class="lock" id="gate" hidden>
+  <div class="tape t1"><span class="h l"><i>NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. ·</i></span><span class="h r"><i>NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. ·</i></span></div>
+  <div class="tape t2"><span class="h l"><i>NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. ·</i></span><span class="h r"><i>NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. · NEOTVÍRAT DO 1. 12. ·</i></span></div>
+  <svg class="snips" viewBox="0 0 120 120" aria-hidden="true">
+    <g class="b1"><path d="M60 60 L112 34 L108 26 Z" fill="#dfe4e8" stroke="#555" stroke-width="1.5"/><circle cx="26" cy="78" r="15" fill="none" stroke="#e8372f" stroke-width="7"/><path d="M60 60 L36 72" stroke="#e8372f" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="b2"><path d="M60 60 L112 86 L108 94 Z" fill="#c9d0d6" stroke="#555" stroke-width="1.5"/><circle cx="26" cy="42" r="15" fill="none" stroke="#e8372f" stroke-width="7"/><path d="M60 60 L36 48" stroke="#e8372f" stroke-width="7" stroke-linecap="round"/></g>
+    <circle cx="60" cy="60" r="4" fill="#333"/>
+  </svg>
+  <div class="lbox">
+    <div class="lin">
+      <p class="lk">Pro Ambrožíky</p>
+      <h2 class="lh">Adventní kalendář</h2>
+      <p class="ls">Pásku přestřihni 1. prosince ve 12:01</p>
+      <div class="cd" id="cd"></div>
+      <button class="cut" id="cut" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span id="cutl">Zatím zamčeno</span></button>
+      <button class="lad" id="lad" type="button">Správce</button>
+      <form class="lform" id="lform" hidden autocomplete="off"><input id="lpw" type="password" placeholder="Heslo" enterkeyhint="go"><button type="submit">OK</button></form>
+      <p class="lerr" id="lerr" hidden>Špatné heslo.</p>
     </div>
   </div>
 </div>
@@ -385,6 +453,8 @@ const S = {
       o.connect(f).connect(g); g.connect(out); g.connect(verb); o.start(t); o.stop(t + 2.9);
     }));
   },
+  snip: () => { nz(0, .03, 'highpass', 3500, 1, .6); metal(2600, 0, .05); nz(.22, .03, 'highpass', 3500, 1, .6); metal(2600, .22, .05); },
+  rip: () => { nz(0, .7, 'bandpass', 1600, 1.2, .45, 250); nz(.05, .5, 'highpass', 2500, .8, .2); },
   nope: () => { osc('square', 160, 150, 0, .09, .08); osc('square', 120, 110, .11, .12, .08); },
   ok: () => { osc('triangle', 880, 880, 0, .15, .15, true); osc('triangle', 1320, 1320, .08, .25, .15, true); }
 };
@@ -595,6 +665,7 @@ rack.addEventListener('click', e => {
     return;
   }
   busy = true;
+  col.classList.add('open');
   const el = slots[nx];
   el.classList.remove('hot');
   S.pull(); buzz(25); el.classList.add('take');
@@ -607,7 +678,7 @@ rack.addEventListener('click', e => {
     r.forEach((n, i) => slots[n].style.setProperty('--d', (i * 0.075) + 's'));
     layout();
     if (r.length) setTimeout(() => { S.land(Math.min(r.length, 5)); buzz([30, 40, 20]); const m = $('machine'); m.classList.remove('bump'); void m.offsetWidth; m.classList.add('bump'); }, 330);
-    setTimeout(() => { r.forEach(n => slots[n].style.removeProperty('--d')); busy = false; openCard(nx, true); }, r.length ? 1050 : 350);
+    setTimeout(() => { r.forEach(n => slots[n].style.removeProperty('--d')); col.classList.remove('open'); busy = false; openCard(nx, true); }, r.length ? 1050 : 350);
   }, 400);
 });
 
@@ -707,7 +778,7 @@ const muteBtn = $('mute');
 const muteLabel = () => { muteBtn.textContent = st.mute ? 'Zvuk vyp' : 'Zvuk zap'; };
 muteBtn.addEventListener('click', () => { st.mute = !st.mute; save(); muteLabel(); if (!st.mute) S.ok(); });
 $('reset').addEventListener('click', () => {
-  st.opened = []; st.done = []; st.at = {}; save();
+  st.opened = []; st.done = []; st.at = {}; st.unveiled = false; save(); showLock();
   slots.forEach((el, n) => { if (el) { el.classList.remove('gone'); el.style.setProperty('--d', (.05 + (24 - n) * .03) + 's'); } });
   rack.classList.add('intro'); void rack.offsetWidth;
   requestAnimationFrame(() => { rack.classList.remove('intro'); layout(); S.land(5); });
@@ -724,8 +795,51 @@ $('pw').addEventListener('input', () => { $('aerr').hidden = true; });
 $('lock').addEventListener('click', () => { st.admin = false; save(); layout(); toast('Zamčeno.'); });
 muteLabel();
 layout();
-requestAnimationFrame(() => requestAnimationFrame(() => rack.classList.remove('intro')));
-setTimeout(() => slots.forEach(el => el && el.style.removeProperty('--d')), 2000);
+function startIntro(){
+  slots.forEach((el, n) => { if (el) el.style.setProperty('--d', (.15 + (24 - n) * .035) + 's'); });
+  rack.classList.add('intro'); void rack.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => rack.classList.remove('intro')));
+  setTimeout(() => slots.forEach(el => el && el.style.removeProperty('--d')), 2000);
+}
+
+/* ---------- zámek do 1. 12. 12:01 ---------- */
+const OPEN_AT = new Date(YEAR, 11, 1, 12, 1, 0);
+const lockEl = $('gate');
+let cdT = 0;
+const canCut = () => !!st.admin || Date.now() >= OPEN_AT.getTime();
+function tickLock(){
+  const ms = Math.max(0, OPEN_AT - Date.now());
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+  $('cd').innerHTML = [[d, 'dní'], [h, 'hodin'], [m, 'minut'], [sec, 'sekund']].map(([v, l]) => '<div>' + String(v).padStart(2, '0') + '<small>' + l + '</small></div>').join('');
+  const ok = canCut(), b = $('cut');
+  if (b.disabled === ok) { b.disabled = !ok; $('cutl').textContent = ok ? 'Přestřihni pásku!' : 'Zatím zamčeno'; }
+}
+function showLock(){
+  if (st.unveiled) { lockEl.hidden = true; document.title = 'Monster advent'; return; }
+  document.title = 'Adventní kalendář';
+  lockEl.classList.remove('cut', 'snip'); lockEl.hidden = false;
+  tickLock(); clearInterval(cdT); cdT = setInterval(tickLock, 1000);
+}
+$('cut').addEventListener('click', () => {
+  if (!canCut() || lockEl.classList.contains('snip')) return;
+  lockEl.classList.add('snip');
+  setTimeout(() => { S.snip(); buzz([20, 60, 20]); }, 500);
+  setTimeout(() => {
+    S.rip(); buzz([40, 30, 80]);
+    lockEl.classList.add('cut');
+    st.unveiled = true; save(); clearInterval(cdT);
+    setTimeout(() => { document.title = 'Monster advent'; S.whoosh(.9); S.jingle('e'); S.boom(.5); startIntro(); setTimeout(() => S.land(5), 700); }, 1300);
+    setTimeout(() => { lockEl.hidden = true; }, 2700);
+  }, 980);
+});
+$('lad').addEventListener('click', () => { $('lform').hidden = false; $('lad').hidden = true; $('lpw').focus(); });
+$('lform').addEventListener('submit', e => {
+  e.preventDefault();
+  if (hash($('lpw').value.trim()) === PH) { st.admin = true; save(); $('lpw').value = ''; $('lerr').hidden = true; $('lform').hidden = true; S.ok(); layout(); tickLock(); toast('Správce: můžeš stříhat hned.'); }
+  else { $('lerr').hidden = false; S.nope(); buzz(60); }
+});
+
+if (st.unveiled) startIntro(); else showLock();
 }
 </script>
 </body>
