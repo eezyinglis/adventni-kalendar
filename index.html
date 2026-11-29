@@ -302,7 +302,7 @@ button:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
     <div class="lin">
       <p class="lk">Pro Ambrožíky</p>
       <h2 class="lh">Adventní kalendář</h2>
-      <p class="ls">Pásku přestřihni 1. prosince ve 12:01</p>
+      <p class="ls">Pásku přestřihni 1. prosince v 0:01</p>
       <div class="cd" id="cd"></div>
       <button class="cut" id="cut" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><span id="cutl">Zatím zamčeno</span></button>
       <button class="lad" id="lad" type="button">Správce</button>
@@ -802,8 +802,8 @@ function startIntro(){
   setTimeout(() => slots.forEach(el => el && el.style.removeProperty('--d')), 2000);
 }
 
-/* ---------- zámek do 1. 12. 12:01 ---------- */
-const OPEN_AT = new Date(YEAR, 11, 1, 12, 1, 0);
+/* ---------- zámek do 1. 12. 0:01 ---------- */
+const OPEN_AT = new Date(YEAR, 11, 1, 0, 1, 0);
 const lockEl = $('gate');
 let cdT = 0;
 const canCut = () => !!st.admin || Date.now() >= OPEN_AT.getTime();
